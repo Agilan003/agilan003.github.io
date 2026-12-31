@@ -76,25 +76,27 @@ const webPages = webPageSpecs
       />
 
       <!-- Screen-reader data table -->
-      <table class="sr-only">
-        <caption>LinkedIn metrics comparing March 2026 (before I joined) and now</caption>
-        <thead>
-          <tr>
-            <th scope="col">Metric</th>
-            <th scope="col">{linkedinBeforeAfter.beforePeriod}</th>
-            <th scope="col">{linkedinBeforeAfter.afterPeriod}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {chartRows.map((row) => (
+      <div class="sr-only">
+        <table>
+          <caption>LinkedIn metrics comparing March 2026 (before I joined) and now</caption>
+          <thead>
             <tr>
-              <th scope="row">{row.metric}</th>
-              <td>{row.beforeLabel}</td>
-              <td>{row.afterLabel}</td>
+              <th scope="col">Metric</th>
+              <th scope="col">{linkedinBeforeAfter.beforePeriod}</th>
+              <th scope="col">{linkedinBeforeAfter.afterPeriod}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {chartRows.map((row) => (
+              <tr>
+                <th scope="row">{row.metric}</th>
+                <td>{row.beforeLabel}</td>
+                <td>{row.afterLabel}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <!-- Visual bar comparison (responsive, zero horizontal overflow down to 320px/375px) -->
       <div class="linkedin-chart" aria-hidden="true">
