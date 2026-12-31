@@ -1,0 +1,29 @@
+:root {
+  /* Core palette tokens */
+  --green: #2F573D;
+  --cream: #FAF0DF;
+  --white: #FFFFFF;
+  --text: #3F4A43;
+  --rule: #8FA596;
+
+  /* Interaction & surface tokens */
+  --green-dark: #23422E;
+  --cream-tint: #F3E6CE;
+  --focus-ring: #2F573D;
+  --focus-ring-on-green: #FAF0DF;
+
+  /* Typography */
+  --font-heading: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Montserrat Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Consistent vertical & grid rhythm (section 1) */
+  --content-width: 1100px;
+  --gutter: 24px;
+  --section-pad-desktop: 80px;
+  --section-pad-mobile: 48px;
+  --heading-gap: 28px;
+  --card-gap: 24px;
+  --card-pad: 24px;
+  --radius-btn: 4px;
+  --header-height: 68px;
+}

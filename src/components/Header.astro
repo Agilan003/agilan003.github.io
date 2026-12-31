@@ -1,0 +1,436 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+import { visibleRecommendations } from '../data/recommendations';
+import { withBase } from '../utils/withBase';
+import Icon from './Icon.astro';
+
+const portfolioEntries = (await getCollection('portfolio')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const pathname = Astro.url.pathname;
+const showRecommendations = visibleRecommendations.length > 0;
+
+function isActive(target: string): boolean {
+  const full = withBase(target);
+  if (target === '/') {
+    return pathname === full || pathname === `${full.replace(/\/$/, '')}/`;
+  }
+  return pathname === full || pathname.startsWith(`${full}/`);
+}
+---
+
+<header class="site-header surface-green">
+  <div class="container site-header__inner">
+    <a href={withBase('/')} class="site-header__brand">
+      {site.name}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a
+            href={withBase('/')}
+            class:list={['site-nav__link', { 'is-active': isActive('/') }]}
+            aria-current={isActive('/') ? 'page' : undefined}
+          >
+            About
+          </a>
+        </li>
+
+        <li class="site-nav__item site-nav__dropdown" data-dropdown>
+          <div class="site-nav__dropdown-trigger">
+            <a
+              href={withBase('/portfolio')}
+              class:list={['site-nav__link', { 'is-active': isActive('/portfolio') }]}
+              aria-current={pathname === withBase('/portfolio') ? 'page' : undefined}
+            >
+              Portfolio
+            </a>
+            <button
+              type="button"
+              class="site-nav__chevron-btn"
+              aria-expanded="false"
+              aria-controls="portfolio-dropdown-menu"
+              aria-label="Open Portfolio categories"
+              data-dropdown-toggle
+            >
+              <Icon name="chevron-down" size={15} />
+            </button>
+          </div>
+
+          <ul id="portfolio-dropdown-menu" class="site-nav__submenu" data-dropdown-menu>
+            {portfolioEntries.map((entry) => (
+              <li>
+                <a
+                  href={withBase(`/portfolio/${entry.data.slug}`)}
+                  class="site-nav__sublink"
+                >
+                  {entry.data.category}
+                </a>
+              </li>
+            ))}
+            <li class="site-nav__submenu-divider">
+              <a href={withBase('/portfolio/library')} class="site-nav__sublink site-nav__sublink--library">
+                Product library
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        {showRecommendations && (
+          <li class="site-nav__item">
+            <a
+              href={withBase('/recommendations')}
+              class:list={['site-nav__link', { 'is-active': isActive('/recommendations') }]}
+              aria-current={isActive('/recommendations') ? 'page' : undefined}
+            >
+              Recommendations
+            </a>
+          </li>
+        )}
+
+        <li class="site-nav__item">
+          <a
+            href={withBase('/contact')}
+            class:list={['site-nav__link', { 'is-active': isActive('/contact') }]}
+            aria-current={isActive('/contact') ? 'page' : undefined}
+          >
+            Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Navigation (< 900px, works with and without JS) -->
+    <details class="mobile-nav" data-mobile-nav>
+      <summary class="mobile-nav__toggle" aria-label="Menu">
+        <span class="mobile-nav__icon-open"><Icon name="menu" size={24} /></span>
+        <span class="mobile-nav__icon-close"><Icon name="close" size={24} /></span>
+      </summary>
+      <nav class="mobile-nav__panel" aria-label="Mobile Primary">
+        <ul class="mobile-nav__list">
+          <li>
+            <a href={withBase('/')} class="mobile-nav__link">About</a>
+          </li>
+          <li>
+            <a href={withBase('/portfolio')} class="mobile-nav__link">Portfolio</a>
+            <ul class="mobile-nav__sublist">
+              {portfolioEntries.map((entry) => (
+                <li>
+                  <a href={withBase(`/portfolio/${entry.data.slug}`)} class="mobile-nav__sublink">
+                    {entry.data.category}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={withBase('/portfolio/library')} class="mobile-nav__sublink">
+                  Product library
+                </a>
+              </li>
+            </ul>
+          </li>
+          {showRecommendations && (
+            <li>
+              <a href={withBase('/recommendations')} class="mobile-nav__link">Recommendations</a>
+            </li>
+          )}
+          <li>
+            <a href={withBase('/contact')} class="mobile-nav__link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+  const mobileNav = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
+
+  if (dropdown && toggleBtn) {
+    const closeDropdown = (returnFocus = false) => {
+      dropdown.classList.remove('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) toggleBtn.focus();
+    };
+
+    toggleBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const willOpen = !dropdown.classList.contains('is-open');
+      dropdown.classList.toggle('is-open', willOpen);
+      toggleBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!dropdown.contains(event.target as Node)) {
+        closeDropdown(false);
+      }
+    });
+
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDropdown(true);
+      }
+    });
+  }
+
+  if (mobileNav) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileNav.open) {
+        mobileNav.open = false;
+        mobileNav.querySelector('summary')?.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (mobileNav.open && !mobileNav.contains(event.target as Node)) {
+        mobileNav.open = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--green);
+    color: var(--cream);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+    gap: 24px;
+  }
+
+  .site-header__brand {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .site-header__brand:hover {
+    color: var(--cream);
+    opacity: 0.92;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 0.96875rem; /* 15.5px */
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--cream);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 150ms ease, opacity 150ms ease;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--cream);
+    border-bottom-color: var(--cream);
+  }
+
+  .site-nav__dropdown {
+    position: relative;
+  }
+
+  .site-nav__dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .site-nav__chevron-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: var(--cream);
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+
+  .site-nav__submenu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 268px;
+    background-color: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 140ms ease, transform 140ms ease, visibility 140ms;
+  }
+
+  .site-nav__dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+  }
+
+  .site-nav__dropdown:hover .site-nav__submenu,
+  .site-nav__dropdown:focus-within .site-nav__submenu,
+  .site-nav__dropdown.is-open .site-nav__submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .site-nav__sublink {
+    display: block;
+    padding: 9px 18px;
+    font-size: 0.96875rem; /* 15.5px */
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .site-nav__sublink:hover {
+    background-color: var(--cream);
+    color: var(--green);
+  }
+
+  .site-nav__sublink:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+  }
+
+  .site-nav__submenu-divider {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .site-nav__sublink--library {
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  /* Mobile Hamburger */
+  .mobile-nav {
+    display: none;
+  }
+
+  .mobile-nav__toggle {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--cream);
+    border-radius: var(--radius-btn);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-nav__icon-close {
+    display: none;
+  }
+
+  .mobile-nav[open] .mobile-nav__icon-open {
+    display: none;
+  }
+
+  .mobile-nav[open] .mobile-nav__icon-close {
+    display: inline-flex;
+  }
+
+  .mobile-nav__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: var(--green);
+    border-top: 1px solid rgba(250, 240, 223, 0.2);
+    border-bottom: 1px solid rgba(250, 240, 223, 0.25);
+    padding: 16px var(--gutter) 24px;
+  }
+
+  .mobile-nav__list,
+  .mobile-nav__sublist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav__list > li + li {
+    margin-top: 12px;
+  }
+
+  .mobile-nav__link {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--cream);
+    text-decoration: none;
+    padding: 4px 0;
+  }
+
+  .mobile-nav__sublist {
+    margin-top: 6px;
+    padding-left: 14px;
+    border-left: 1px solid rgba(250, 240, 223, 0.35);
+  }
+
+  .mobile-nav__sublink {
+    display: block;
+    font-size: 0.96875rem;
+    color: var(--cream);
+    opacity: 0.94;
+    text-decoration: none;
+    padding: 6px 0;
+  }
+
+  @media (max-width: 900px) {
+    .site-nav {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: block;
+    }
+  }
+</style>

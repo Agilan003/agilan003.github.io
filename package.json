@@ -1,0 +1,24 @@
+{
+  "name": "agilan-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prepare-assets": "node prepare-assets.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "@fontsource-variable/montserrat": "^5.2.5",
+    "@fontsource-variable/playfair-display": "^5.2.5",
+    "astro": "^5.16.6",
+    "photoswipe": "^5.4.4"
+  },
+  "devDependencies": {
+    "mupdf": "^1.25.4",
+    "sharp": "^0.34.1",
+    "typescript": "^5.8.2"
+  }
+}

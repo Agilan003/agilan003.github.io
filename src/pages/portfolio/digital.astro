@@ -1,0 +1,447 @@
+---
+import 'photoswipe/style.css';
+import CaseStudyShell from '../../components/CaseStudyShell.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { linkedinBeforeAfter, webPagesLive } from '../../data/metrics';
+import { getAsset } from '../../utils/assets';
+import { withBase } from '../../utils/withBase';
+
+const chartRows = linkedinBeforeAfter.rows.map((row) => {
+  const maxVal = Math.max(row.beforeValue, row.afterValue, 1);
+  const beforePct = Math.round((row.beforeValue / maxVal) * 100);
+  const afterPct = 100;
+  const beforeLabelOutside = beforePct < 25;
+  return {
+    ...row,
+    beforePct,
+    afterPct,
+    beforeLabelOutside,
+  };
+});
+
+const webPageSpecs = [
+  {
+    id: 'web-c2-xplore',
+    brand: 'inomed',
+    title: 'C2 Xplore product page',
+    caption: 'Structured product page layout covering nerve monitoring overview and surgical workflow.',
+  },
+  {
+    id: 'web-isis-iom',
+    brand: 'inomed',
+    title: 'ISIS IOM family product page',
+    caption: 'Product family page layout for intraoperative nerve monitoring systems.',
+  },
+  {
+    id: 'web-hawksight',
+    brand: 'Mitaka',
+    title: 'HawkSight product page',
+    caption: 'Product page layout for the 4K 3D video surgical microscope.',
+  },
+  {
+    id: 'web-mm90-mm80',
+    brand: 'Mitaka',
+    title: 'MM90 & MM80 product page',
+    caption: 'Optical surgical microscope family page layout.',
+  },
+];
+
+const webPages = webPageSpecs
+  .map((spec) => {
+    const asset = getAsset(spec.id, 'gallery');
+    if (!asset || asset.images.length === 0) return null;
+    const slides = asset.images.map((img, i) => ({
+      src: withBase(img.full.src),
+      width: img.full.width,
+      height: img.full.height,
+      alt: `Page ${i + 1} of the ${spec.title} design`,
+    }));
+    return {
+      ...spec,
+      cover: asset.images[0].thumb,
+      firstHref: slides[0].src,
+      slidesJson: JSON.stringify(slides),
+    };
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+---
+
+<CaseStudyShell slug="digital">
+  <!-- LinkedIn Before-and-After Chart + Screen-Reader Table -->
+  <section class="section section--cream">
+    <div class="container">
+      <SectionHeading
+        label="LinkedIn growth"
+        accent="March 2026 (before I joined) to now"
+      />
+
+      <!-- Screen-reader data table -->
+      <table class="sr-only">
+        <caption>LinkedIn metrics comparing March 2026 (before I joined) and now</caption>
+        <thead>
+          <tr>
+            <th scope="col">Metric</th>
+            <th scope="col">{linkedinBeforeAfter.beforePeriod}</th>
+            <th scope="col">{linkedinBeforeAfter.afterPeriod}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {chartRows.map((row) => (
+            <tr>
+              <th scope="row">{row.metric}</th>
+              <td>{row.beforeLabel}</td>
+              <td>{row.afterLabel}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <!-- Visual bar comparison (responsive, zero horizontal overflow down to 320px/375px) -->
+      <div class="linkedin-chart" aria-hidden="true">
+        <div class="linkedin-chart__legend">
+          <span class="legend-item">
+            <span class="legend-swatch legend-swatch--before"></span>
+            {linkedinBeforeAfter.beforePeriod}
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch legend-swatch--after"></span>
+            {linkedinBeforeAfter.afterPeriod}
+          </span>
+        </div>
+
+        <div class="linkedin-chart__rows">
+          {chartRows.map((row) => (
+            <div class="chart-row">
+              <div class="chart-row__label">{row.metric}</div>
+
+              <div class="chart-row__bars">
+                <div class="bar-line">
+                  <span class="bar-period">{linkedinBeforeAfter.beforePeriod}</span>
+                  <div class="bar-track">
+                    <div
+                      class:list={[
+                        'bar-fill',
+                        'bar-fill--before',
+                        { 'bar-fill--has-label': !row.beforeLabelOutside },
+                      ]}
+                      style={`width: ${row.beforePct}%`}
+                    >
+                      {!row.beforeLabelOutside && (
+                        <span class="bar-label bar-label--before">{row.beforeLabel}</span>
+                      )}
+                    </div>
+                    {row.beforeLabelOutside && (
+                      <span class="bar-label bar-label--outside">{row.beforeLabel}</span>
+                    )}
+                  </div>
+                </div>
+
+                <div class="bar-line">
+                  <span class="bar-period">{linkedinBeforeAfter.afterPeriod}</span>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill bar-fill--after bar-fill--has-label"
+                      style={`width: ${row.afterPct}%`}
+                    >
+                      <span class="bar-label bar-label--after">{row.afterLabel}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Website Rebuild & Product Page Designs -->
+  {webPages.length > 0 && (
+    <section class="section section--white">
+      <div class="container">
+        <SectionHeading
+          label="Website rebuild"
+          accent={webPagesLive ? 'Product web pages' : 'Product page designs'}
+        />
+        <p class="section-intro">
+          {webPagesLive
+            ? 'Dedicated product pages written and designed for inomed, Mitaka and ClaroNav.'
+            : 'Product page designs written and laid out for inomed, Mitaka and ClaroNav as part of the ongoing company website rebuild. Select any layout below to inspect the full page.'}
+        </p>
+
+        <div class="web-grid">
+          {webPages.map((page) => (
+            <article class="web-card">
+              <a
+                href={page.firstHref}
+                class="web-card__trigger"
+                data-pswp-slides={page.slidesJson}
+                aria-label={`Inspect ${page.title} layout`}
+              >
+                <div class="web-card__preview">
+                  <img
+                    src={withBase(page.cover.src)}
+                    width={page.cover.width}
+                    height={page.cover.height}
+                    alt={`Top section of the ${page.title} layout`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="web-card__body">
+                  <span class="web-card__brand">{page.brand}</span>
+                  <h3 class="web-card__title">{page.title}</h3>
+                  <p class="web-card__caption">{page.caption}</p>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</CaseStudyShell>
+
+<script>
+  import { initPhotoSwipeGalleries } from '../../scripts/viewer';
+  initPhotoSwipeGalleries();
+</script>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: var(--heading-gap);
+  }
+
+  .linkedin-chart {
+    background-color: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    padding: var(--card-pad);
+    max-width: 100%;
+  }
+
+  .linkedin-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem; /* 15px */
+    font-weight: 600;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch--before {
+    background-color: var(--cream-tint);
+    border: 1px solid var(--rule);
+  }
+
+  .legend-swatch--after {
+    background-color: var(--green);
+  }
+
+  .linkedin-chart__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .chart-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .chart-row__label {
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--green);
+    min-width: 0;
+  }
+
+  .chart-row__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .bar-line {
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .bar-period {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .bar-track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 36px;
+    background-color: var(--cream);
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .bar-fill {
+    flex: 0 0 auto;
+    align-self: stretch;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    border-radius: 3px;
+    padding: 0;
+  }
+
+  .bar-fill--has-label {
+    padding-inline: 12px;
+  }
+
+  .bar-fill--before {
+    background-color: var(--cream-tint);
+    border: 1px solid var(--rule);
+  }
+
+  .bar-fill--after {
+    background-color: var(--green);
+  }
+
+  .bar-label {
+    font-size: 0.9375rem; /* 15px */
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .bar-label--before,
+  .bar-label--outside {
+    color: var(--text);
+  }
+
+  .bar-label--outside {
+    margin-left: 10px;
+  }
+
+  .bar-label--after {
+    color: var(--cream);
+  }
+
+  .web-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap);
+    align-items: stretch;
+  }
+
+  .web-card {
+    display: flex;
+    min-width: 0;
+  }
+
+  .web-card__trigger {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+    background-color: var(--cream);
+    transition: border-color 150ms ease;
+  }
+
+  .web-card__trigger:hover {
+    border-color: var(--green);
+  }
+
+  .web-card__preview {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--white);
+  }
+
+  .web-card__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 200ms ease;
+  }
+
+  .web-card__trigger:hover .web-card__preview img {
+    transform: scale(1.03);
+  }
+
+  .web-card__body {
+    padding: var(--card-pad);
+    flex: 1;
+  }
+
+  .web-card__brand {
+    display: inline-block;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .web-card__title {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
+  .web-card__caption {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .chart-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .bar-line {
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .web-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .linkedin-chart {
+      padding: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env*
+assets-inbox/
+prepare-assets.mjs
+PORTFOLIO_PROMPT.md
+*.pdf
+!public/resume.pdf
+*.psd
+*.ai
+*.pptx
+*.docx
+*.xlsx

@@ -1,0 +1,367 @@
+---
+import 'photoswipe/style.css';
+import CaseStudyShell from '../../components/CaseStudyShell.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icon from '../../components/Icon.astro';
+import { products } from '../../data/products';
+import { getAsset } from '../../utils/assets';
+import { withBase } from '../../utils/withBase';
+
+const c2Card = getAsset('c2-xplore', 'card');
+const c2Brochure = getAsset('c2-xplore', 'brochure');
+const masterBrochure = getAsset('master-brochure', 'corporate');
+
+const masterLabels = [
+  'Cover page',
+  'Page 04: Anaesthesia workstations',
+  'Page 350: OT lights and equipment',
+  'Page 554: Patient monitors',
+];
+
+const heroPages = [
+  ...(c2Card?.images.map((img, i) => ({
+    img,
+    group: 'Two-page card',
+    shortLabel: `Card · p.${i + 1}`,
+    alt: `Page ${i + 1} of 2 of the inomed C2 Xplore two-page card`,
+  })) ?? []),
+  ...(c2Brochure?.images.map((img, i) => ({
+    img,
+    group: 'Four-page brochure',
+    shortLabel: `Brochure · p.${i + 1}`,
+    alt: `Page ${i + 1} of 4 of the inomed C2 Xplore four-page brochure`,
+  })) ?? []),
+];
+
+const stripProductIds = [
+  'hawksight',
+  'navient',
+  'laserpro-980',
+  'nexstim-nbs',
+  'sonicmed',
+  'isis-iom',
+];
+
+const stripItems = stripProductIds
+  .map((id) => {
+    const product = products.find((p) => p.id === id);
+    if (!product) return null;
+    const asset =
+      getAsset(product.brochureId, 'brochure') ?? getAsset(product.cardId, 'card');
+    if (!asset || asset.images.length === 0) return null;
+    const kindLabel = asset.kind === 'brochure' ? 'Four-page brochure' : 'Two-page card';
+    const slides = asset.images.map((img, i) => ({
+      src: withBase(img.full.src),
+      width: img.full.width,
+      height: img.full.height,
+      alt: `Page ${i + 1} of ${asset.images.length} of the ${product.name} ${kindLabel.toLowerCase()}`,
+    }));
+    return {
+      product,
+      kindLabel,
+      pageCount: asset.images.length,
+      cover: asset.images[0].thumb,
+      firstHref: slides[0].src,
+      slidesJson: JSON.stringify(slides),
+    };
+  })
+  .filter((item): item is NonNullable<typeof item> => item !== null);
+---
+
+<CaseStudyShell slug="sales-enablement">
+  <!-- Hero product kit: C2 Xplore card (2p) + brochure (4p) in one row of 6 equal thumbnails (3x2 on mobile) -->
+  {heroPages.length > 0 && (
+    <section class="section section--cream">
+      <div class="container">
+        <SectionHeading label="One product set" accent="inomed C2 Xplore" />
+        <p class="section-intro">
+          Every product line uses the same visual layout so sales executives know where to find key facts at a glance. Select any page to open the full-size viewer.
+        </p>
+
+        <div class="kit-group-labels" aria-hidden="true">
+          <div class="kit-group-label kit-group-label--card">Two-page card</div>
+          <div class="kit-group-label kit-group-label--brochure">Four-page brochure</div>
+        </div>
+
+        <div class="six-page-row" data-pswp-gallery>
+          {heroPages.map((page) => (
+            <figure class="page-thumb-item">
+              <a
+                href={withBase(page.img.full.src)}
+                data-pswp-width={page.img.full.width}
+                data-pswp-height={page.img.full.height}
+                class="page-thumb-link"
+              >
+                <div class="page-thumb-frame">
+                  <img
+                    src={withBase(page.img.thumb.src)}
+                    width={page.img.thumb.width}
+                    height={page.img.thumb.height}
+                    alt={page.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </a>
+              <figcaption class="page-thumb-caption">{page.shortLabel}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Strip across all 6 brands + Master brochure (cover + 3 real product pages) + link to library -->
+  <section class="section section--white">
+    <div class="container">
+      <SectionHeading label="Across six brands" accent="Sample product lines" />
+      <p class="section-intro">
+        The same house style covers nerve monitoring, surgical microscopes, surgical navigation, diode lasers, navigated brain stimulation and ultrasonic aspirators.
+      </p>
+
+      <div class="sample-strip">
+        {stripItems.map((item) => (
+          <article class="sample-item">
+            <a
+              href={item.firstHref}
+              class="sample-item__link"
+              data-pswp-slides={item.slidesJson}
+              aria-label={`Open ${item.product.name} ${item.kindLabel.toLowerCase()}`}
+            >
+              <div class="page-thumb-frame">
+                <img
+                  src={withBase(item.cover.src)}
+                  width={item.cover.width}
+                  height={item.cover.height}
+                  alt={`Cover page of the ${item.product.name} ${item.kindLabel.toLowerCase()}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <p class="sample-item__brand">{item.product.brand}</p>
+              <h3 class="sample-item__name">{item.product.name}</h3>
+              <p class="sample-item__kind">{item.kindLabel}</p>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      {masterBrochure && masterBrochure.images.length > 0 && (
+        <div class="master-block">
+          <SectionHeading label="Generated with code" accent="650+ page master brochure" />
+          <p class="section-intro">
+            Instead of laying out hundreds of pages by hand, I wrote a script to compile the master product brochure from structured product data. Below are the cover and three product pages from the generated file.
+          </p>
+
+          <div class="master-strip" data-pswp-gallery>
+            {masterBrochure.images.slice(0, 4).map((img, i) => (
+              <figure class="page-thumb-item">
+                <a
+                  href={withBase(img.full.src)}
+                  data-pswp-width={img.full.width}
+                  data-pswp-height={img.full.height}
+                  class="page-thumb-link"
+                >
+                  <div class="page-thumb-frame">
+                    <img
+                      src={withBase(img.thumb.src)}
+                      width={img.thumb.width}
+                      height={img.thumb.height}
+                      alt={`${masterLabels[i] || `Sample page ${i + 1}`} from the 650+ page code-generated master product brochure`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </a>
+                <figcaption class="page-thumb-caption">
+                  {masterLabels[i] || `Sample page ${i + 1}`}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <article class="interactive-card library-cta">
+        <div class="library-cta__body">
+          <h3>Browse all 16 product lines</h3>
+          <p>Filter all 15 cards and 14 brochures by brand in the product library.</p>
+        </div>
+        <a href={withBase('/portfolio/library')} class="stretched-link text-link">
+          Open the product library
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </article>
+    </div>
+  </section>
+</CaseStudyShell>
+
+<script>
+  import { initPhotoSwipeGalleries } from '../../scripts/viewer';
+  initPhotoSwipeGalleries();
+</script>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: var(--heading-gap);
+  }
+
+  .kit-group-labels {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .kit-group-label {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--green);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--green);
+  }
+
+  .kit-group-label--card {
+    grid-column: 1 / span 2;
+  }
+
+  .kit-group-label--brochure {
+    grid-column: 3 / span 4;
+  }
+
+  .six-page-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .page-thumb-item {
+    margin: 0;
+  }
+
+  .page-thumb-link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .page-thumb-frame {
+    aspect-ratio: 210 / 297;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background-color: var(--white);
+  }
+
+  .page-thumb-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 200ms ease;
+  }
+
+  .page-thumb-link:hover .page-thumb-frame img,
+  .sample-item__link:hover .page-thumb-frame img {
+    transform: scale(1.03);
+  }
+
+  .page-thumb-caption {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    line-height: 1.45;
+    margin-top: 8px;
+    color: var(--text);
+  }
+
+  .sample-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+
+  .sample-item__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .sample-item__brand {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    color: var(--green);
+    margin: 10px 0 2px;
+  }
+
+  .sample-item__name {
+    font-size: 1.05rem;
+    margin: 0 0 3px;
+  }
+
+  .sample-item__kind {
+    font-size: 0.875rem; /* 14px */
+    margin: 0;
+    color: var(--text);
+  }
+
+  .master-block {
+    margin-top: 64px;
+  }
+
+  .master-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--card-gap);
+    align-items: start;
+  }
+
+  .library-cta {
+    margin-top: 48px;
+    padding: var(--card-pad);
+    background-color: var(--cream);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--card-gap);
+  }
+
+  .library-cta__body h3 {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+
+  .library-cta__body p {
+    font-size: 0.96875rem;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .kit-group-labels {
+      display: none;
+    }
+
+    .six-page-row,
+    .sample-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .master-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sample-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .library-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

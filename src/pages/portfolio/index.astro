@@ -1,0 +1,324 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getAsset } from '../../utils/assets';
+import { withBase } from '../../utils/withBase';
+
+const entries = (await getCollection('portfolio')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+interface CardVisual {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  topAlign?: boolean;
+}
+
+function resolveCover(slug: string): CardVisual {
+  switch (slug) {
+    case 'sales-enablement': {
+      const img = getAsset('c2-xplore', 'brochure')?.images[0]?.thumb;
+      if (img) {
+        return {
+          src: withBase(img.src),
+          width: img.width,
+          height: img.height,
+          alt: 'Cover page of the inomed C2 Xplore four-page product brochure',
+          topAlign: true,
+        };
+      }
+      break;
+    }
+    case 'conferences': {
+      const img = getAsset('booth-nsicon', 'gallery')?.images[0]?.thumb;
+      if (img) {
+        return {
+          src: withBase(img.src),
+          width: img.width,
+          height: img.height,
+          alt: '9 m by 3 m corner stall designed for NSICON 2026',
+        };
+      }
+      break;
+    }
+    case 'automation': {
+      const img = getAsset('tool-dmi-4', 'gallery')?.images[0]?.thumb;
+      if (img) {
+        return {
+          src: withBase(img.src),
+          width: img.width,
+          height: img.height,
+          alt: 'Dynamed Marketing Intelligence creative gallery screen generating product posts',
+          topAlign: true,
+        };
+      }
+      break;
+    }
+    case 'digital': {
+      const img = getAsset('web-hawksight', 'gallery')?.images[0]?.thumb;
+      if (img) {
+        return {
+          src: withBase(img.src),
+          width: img.width,
+          height: img.height,
+          alt: 'Product web page layout designed for Mitaka HawkSight',
+          topAlign: true,
+        };
+      }
+      break;
+    }
+    case 'customer-marketing': {
+      const img = getAsset('email-followup', 'gallery')?.images[0]?.thumb;
+      if (img) {
+        return {
+          src: withBase(img.src),
+          width: img.width,
+          height: img.height,
+          alt: 'Post-conference follow-up email template designed for delegates',
+          topAlign: true,
+        };
+      }
+      break;
+    }
+    case 'competitive-intelligence':
+    default:
+      return {
+        src: withBase('/work/covers/competitive-intelligence.svg'),
+        width: 800,
+        height: 600,
+        alt: 'Specification benchmark table diagram',
+      };
+  }
+
+  return {
+    src: withBase('/work/covers/competitive-intelligence.svg'),
+    width: 800,
+    height: 600,
+    alt: 'Portfolio category preview',
+  };
+}
+
+const libraryCover = getAsset('hawksight', 'brochure')?.images[0]?.thumb;
+---
+
+<BaseLayout
+  title="My work"
+  description="Marketing work from Dynamed Equipments, covering 16 medical device lines and 6 international brands: sales enablement, 20+ conferences, AI automation, digital presence, competitive benchmarks and customer mailers."
+>
+  <section class="page-banner surface-green">
+    <div class="container">
+      <h1>My work</h1>
+      <p>
+        Marketing work from Dynamed Equipments, covering 16 medical device lines and 6 international brands.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="portfolio-grid">
+        {entries.map((entry, idx) => {
+          const cover = resolveCover(entry.data.slug);
+          const href = withBase(`/portfolio/${entry.data.slug}`);
+          return (
+            <article class="interactive-card portfolio-card">
+              <div class="portfolio-card__media">
+                <img
+                  src={cover.src}
+                  width={cover.width}
+                  height={cover.height}
+                  alt={cover.alt}
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class:list={[{ 'is-top': cover.topAlign }]}
+                />
+              </div>
+
+              <div class="portfolio-card__body">
+                <h2 class="portfolio-card__title">
+                  <a href={href} class="stretched-link portfolio-card__title-link">
+                    {entry.data.category}
+                  </a>
+                </h2>
+                <p class="portfolio-card__subtitle">{entry.data.title}</p>
+                <span class="text-link portfolio-card__cta" aria-hidden="true">
+                  Read case study
+                  <Icon name="arrow-right" size={16} />
+                </span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Wide card linking to the Product library -->
+      <article class="interactive-card library-banner-card">
+        <div class="library-banner-card__content">
+          <p class="library-banner-card__eyebrow">16 product lines · 6 brands</p>
+          <h2 class="library-banner-card__title">
+            <a href={withBase('/portfolio/library')} class="stretched-link library-banner-card__link">
+              Product library
+            </a>
+          </h2>
+          <p class="library-banner-card__desc">
+            Browse all 15 two-page cards and 14 four-page brochures by brand, and inspect every page in the full-screen viewer.
+          </p>
+          <span class="text-link" aria-hidden="true">
+            Open the product library
+            <Icon name="arrow-right" size={17} />
+          </span>
+        </div>
+
+        {libraryCover && (
+          <div class="library-banner-card__media">
+            <img
+              src={withBase(libraryCover.src)}
+              width={libraryCover.width}
+              height={libraryCover.height}
+              alt="Cover page of the Mitaka HawkSight four-page brochure"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+  }
+
+  .portfolio-card__media {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--cream);
+  }
+
+  .portfolio-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 200ms ease;
+  }
+
+  .portfolio-card__media img.is-top {
+    object-position: top center;
+  }
+
+  .portfolio-card:hover .portfolio-card__media img {
+    transform: scale(1.03);
+  }
+
+  .portfolio-card__body {
+    padding: var(--card-pad);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .portfolio-card__title {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+
+  .portfolio-card__title-link {
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  .portfolio-card__subtitle {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 18px;
+    flex: 1;
+  }
+
+  .portfolio-card__cta {
+    margin-top: auto;
+  }
+
+  .library-banner-card {
+    margin-top: var(--card-gap);
+    background-color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: var(--card-gap);
+    align-items: center;
+    padding: var(--card-pad);
+  }
+
+  .library-banner-card__eyebrow {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .library-banner-card__title {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+  }
+
+  .library-banner-card__link {
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  .library-banner-card__desc {
+    max-width: 680px;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .library-banner-card__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background-color: var(--white);
+  }
+
+  .library-banner-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 200ms ease;
+  }
+
+  .library-banner-card:hover .library-banner-card__media img {
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 900px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .library-banner-card {
+      grid-template-columns: 1fr;
+    }
+
+    .library-banner-card__media {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,229 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../utils/withBase';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+
+const allEntries = (await getCollection('portfolio')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const index = allEntries.findIndex((item) => item.data.slug === slug);
+const entry = allEntries[index];
+if (!entry) {
+  throw new Error(`Missing portfolio content entry for slug: ${slug}`);
+}
+
+const prevEntry = index > 0 ? allEntries[index - 1] : null;
+const nextEntry = index < allEntries.length - 1 ? allEntries[index + 1] : null;
+
+const { data } = entry;
+---
+
+<BaseLayout title={data.category} description={`${data.subtitle} ${data.result}`}>
+  <section class="page-banner surface-green">
+    <div class="container">
+      <p class="banner-breadcrumb">
+        <a href={withBase('/portfolio')}>My work</a> / {data.category}
+      </p>
+      <h1>{data.title}</h1>
+      <p class="banner-subtitle">{data.subtitle}</p>
+      <p class="banner-meta">
+        {data.role} · {data.period} · {data.tools}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-label="Case summary">
+    <div class="container">
+      <div class="summary-grid">
+        <div class="summary-block">
+          <h2>Problem</h2>
+          <hr class="rule rule--tight" />
+          <p>{data.problem}</p>
+        </div>
+
+        <div class="summary-block">
+          <h2>Approach</h2>
+          <hr class="rule rule--tight" />
+          <p>{data.approach}</p>
+        </div>
+
+        <div class="summary-block">
+          <h2>What I built</h2>
+          <hr class="rule rule--tight" />
+          <p>{data.built}</p>
+        </div>
+
+        <div class="summary-block summary-block--result">
+          <h2>Result</h2>
+          <hr class="rule rule--tight" />
+          <p><strong>{data.result}</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  <nav class="pager-section section--cream" aria-label="Other portfolio categories">
+    <div class="container pager-inner">
+      <div>
+        {prevEntry ? (
+          <a href={withBase(`/portfolio/${prevEntry.data.slug}`)} class="pager-link">
+            <span class="pager-label">Previous</span>
+            <span class="pager-title">{prevEntry.data.category}</span>
+          </a>
+        ) : (
+          <a href={withBase('/portfolio')} class="pager-link">
+            <span class="pager-label">Back to</span>
+            <span class="pager-title">My work</span>
+          </a>
+        )}
+      </div>
+
+      <div class="pager-right">
+        {nextEntry ? (
+          <a href={withBase(`/portfolio/${nextEntry.data.slug}`)} class="pager-link pager-link--right">
+            <span class="pager-label">Next</span>
+            <span class="pager-title">
+              {nextEntry.data.category}
+              <Icon name="arrow-right" size={17} />
+            </span>
+          </a>
+        ) : (
+          <a href={withBase('/portfolio/library')} class="pager-link pager-link--right">
+            <span class="pager-label">Next</span>
+            <span class="pager-title">
+              Product library
+              <Icon name="arrow-right" size={17} />
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+  </nav>
+</BaseLayout>
+
+<style>
+  .banner-breadcrumb {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    margin-bottom: 12px;
+    opacity: 0.92;
+  }
+
+  .banner-breadcrumb a {
+    color: var(--cream);
+    text-decoration: underline;
+  }
+
+  .banner-subtitle {
+    margin-bottom: 18px;
+  }
+
+  .banner-meta {
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.5;
+    color: var(--cream);
+    opacity: 0.9;
+    padding-top: 14px;
+    border-top: 1px solid rgba(250, 240, 223, 0.28);
+    max-width: 760px;
+    margin-bottom: 0;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap) 36px;
+    align-items: stretch;
+  }
+
+  .summary-block {
+    padding: var(--card-pad);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background-color: var(--white);
+  }
+
+  .summary-block--result {
+    background-color: var(--cream);
+    border-left: 4px solid var(--green);
+  }
+
+  .summary-block h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0;
+  }
+
+  .rule--tight {
+    margin: 10px 0 14px;
+  }
+
+  .pager-section {
+    padding-block: 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pager-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--card-gap);
+  }
+
+  .pager-link {
+    display: inline-flex;
+    flex-direction: column;
+    text-decoration: none;
+    gap: 4px;
+  }
+
+  .pager-link--right {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .pager-label {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .pager-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .pager-link:hover .pager-title {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .summary-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pager-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pager-link--right {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>

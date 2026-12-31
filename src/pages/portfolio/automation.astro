@@ -1,0 +1,373 @@
+---
+import 'photoswipe/style.css';
+import CaseStudyShell from '../../components/CaseStudyShell.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getAsset } from '../../utils/assets';
+import { withBase } from '../../utils/withBase';
+
+const dmiScreens = [
+  {
+    id: 'tool-dmi-4',
+    step: '01 · Creative gallery',
+    title: 'Multi-format creative gallery',
+    caption:
+      'Generates matched LinkedIn 1:1 and social 4:5 draft concepts side by side for human review.',
+    alt: 'Dynamed Marketing Intelligence Creative Gallery showing generated LinkedIn 1:1 and 4:5 product post concepts',
+  },
+  {
+    id: 'tool-dmi-1',
+    step: '02 · Workspace overview',
+    title: 'USP Studio dashboard',
+    caption:
+      'Tracks readiness-gated products, verified USPs and active draft campaigns on a local AI model.',
+    alt: 'Dynamed Marketing Intelligence USP Studio dashboard showing local AI status and active product campaigns',
+  },
+  {
+    id: 'tool-dmi-2',
+    step: '03 · Source grounding',
+    title: 'Page-verified USP library',
+    caption:
+      'Pins every extracted product claim to its exact source brochure page before it can be used in copy.',
+    alt: 'Dynamed Marketing Intelligence USP Library showing claims linked to verified brochure page excerpts',
+  },
+  {
+    id: 'tool-dmi-3',
+    step: '04 · Campaign setup',
+    title: 'Readiness-gated campaign builder',
+    caption:
+      'Pairs a verified USP and approved device image with structured layout directions.',
+    alt: 'Dynamed Marketing Intelligence Create Campaign screen with product, primary USP and creative direction options',
+  },
+  {
+    id: 'tool-dmi-5',
+    step: '05 · Human approval',
+    title: 'Studio editor and sign-off gate',
+    caption:
+      'Requires a person to check brochure claims, partner branding and layouts against the cited excerpt before export.',
+    alt: 'Dynamed Marketing Intelligence Studio Editor and Approval screen showing source evidence and human verification checklist',
+  },
+]
+  .map((item) => {
+    const img = getAsset(item.id, 'gallery')?.images[0];
+    return img ? { ...item, img } : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+
+const architectureRows = [
+  {
+    tool: 'Dynamed Marketing Intelligence (local AI app)',
+    input: 'Approved product brochures, page-cited USPs and device images.',
+    output: 'Draft 1:1 and 4:5 product visuals, captions and exports.',
+    humanCheck: 'Checklist verifying brochure claims, branding and layout before export.',
+  },
+  {
+    tool: 'Master brochure generator script',
+    input: 'Structured product copy, specifications and device photos.',
+    output: '650+ page print-ready master product brochure.',
+    humanCheck: 'Clinical wording, specification accuracy and final page proof.',
+  },
+  {
+    tool: 'Post-event mailer (Google Apps Script + HTML)',
+    input: 'Conference stall visitor log and event product focus.',
+    output: 'Personalised HTML follow-up emails sent after each event.',
+    humanCheck: 'Recipient list review and message sign-off before sending.',
+  },
+  {
+    tool: 'Routine task AI agents',
+    input: 'Recurring conference checklists, asset logs and formatting steps.',
+    output: 'Structured drafts and trackers ready for execution.',
+    humanCheck: 'Human review on every external deliverable.',
+  },
+];
+---
+
+<CaseStudyShell slug="automation">
+  {dmiScreens.length > 0 && (
+    <section class="section section--cream">
+      <div class="container">
+        <SectionHeading
+          label="Featured tool"
+          accent="Dynamed Marketing Intelligence"
+        />
+        <p class="section-intro">
+          In medical devices, a wrong claim is a serious problem. So this app starts every product post from a line in an approved brochure, shows the page it came from, and needs a person to approve it before export. The product-post studio works today. Conference, email and design modules are planned.
+        </p>
+
+        <div class="dmi-layout" data-pswp-gallery>
+          {dmiScreens.slice(0, 1).map((screen) => (
+            <figure class="dmi-card dmi-card--lead">
+              <a
+                href={withBase(screen.img.full.src)}
+                data-pswp-width={screen.img.full.width}
+                data-pswp-height={screen.img.full.height}
+                class="dmi-card__media dmi-card__media--lead"
+              >
+                <img
+                  src={withBase(screen.img.full.src)}
+                  width={screen.img.full.width}
+                  height={screen.img.full.height}
+                  alt={screen.alt}
+                  loading="eager"
+                  decoding="async"
+                />
+              </a>
+              <figcaption class="dmi-card__body">
+                <span class="dmi-card__step">{screen.step}</span>
+                <h3>{screen.title}</h3>
+                <p>{screen.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+
+          <div class="dmi-grid">
+            {dmiScreens.slice(1).map((screen) => (
+              <figure class="dmi-card">
+                <a
+                  href={withBase(screen.img.full.src)}
+                  data-pswp-width={screen.img.full.width}
+                  data-pswp-height={screen.img.full.height}
+                  class="dmi-card__media"
+                >
+                  <img
+                    src={withBase(screen.img.thumb.src)}
+                    width={screen.img.thumb.width}
+                    height={screen.img.thumb.height}
+                    alt={screen.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="dmi-card__body">
+                  <span class="dmi-card__step">{screen.step}</span>
+                  <h3>{screen.title}</h3>
+                  <p>{screen.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--white">
+    <div class="container">
+      <SectionHeading label="Architecture" accent="Tools, inputs and human checks" />
+
+      <div class="arch-table-wrap">
+        <table class="arch-table">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Input</th>
+              <th scope="col">Output</th>
+              <th scope="col">Human check</th>
+            </tr>
+          </thead>
+          <tbody>
+            {architectureRows.map((row) => (
+              <tr>
+                <th scope="row" data-label="Tool">{row.tool}</th>
+                <td data-label="Input">{row.input}</td>
+                <td data-label="Output">{row.output}</td>
+                <td data-label="Human check">{row.humanCheck}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</CaseStudyShell>
+
+<script>
+  import { initPhotoSwipeGalleries } from '../../scripts/viewer';
+  initPhotoSwipeGalleries();
+</script>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: var(--heading-gap);
+  }
+
+  .dmi-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
+  }
+
+  .dmi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap);
+    align-items: stretch;
+  }
+
+  .dmi-card {
+    margin: 0;
+    background-color: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dmi-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background-color: #F4F6F8;
+  }
+
+  .dmi-card__media--lead {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dmi-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 200ms ease;
+  }
+
+  .dmi-card__media:hover img {
+    transform: scale(1.03);
+  }
+
+  .dmi-card__body {
+    padding: var(--card-pad);
+    flex: 1;
+  }
+
+  .dmi-card__step {
+    display: inline-block;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .dmi-card__body h3 {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
+  .dmi-card__body p {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Compact architecture table (desktop table -> stacked cards on mobile) */
+  .arch-table-wrap {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+    background-color: var(--white);
+  }
+
+  .arch-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .arch-table th,
+  .arch-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    vertical-align: top;
+  }
+
+  .arch-table thead th {
+    background-color: var(--green);
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-bottom: 0;
+  }
+
+  .arch-table tbody tr:last-child th,
+  .arch-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .arch-table tbody th {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--green);
+    width: 24%;
+    background-color: rgba(250, 240, 223, 0.45);
+  }
+
+  @media (max-width: 900px) {
+    .dmi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .arch-table-wrap {
+      border: 0;
+      background: transparent;
+    }
+
+    .arch-table,
+    .arch-table tbody,
+    .arch-table tr,
+    .arch-table th,
+    .arch-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .arch-table thead {
+      display: none;
+    }
+
+    .arch-table tbody tr {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-btn);
+      background-color: var(--white);
+      padding: var(--card-pad);
+    }
+
+    .arch-table tbody tr + tr {
+      margin-top: 16px;
+    }
+
+    .arch-table tbody th,
+    .arch-table tbody td {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      width: 100%;
+    }
+
+    .arch-table tbody th {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .arch-table tbody td + td {
+      margin-top: 10px;
+    }
+
+    .arch-table tbody td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+      color: var(--green);
+    }
+  }
+</style>

@@ -1,0 +1,242 @@
+---
+import 'photoswipe/style.css';
+import CaseStudyShell from '../../components/CaseStudyShell.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getAsset } from '../../utils/assets';
+import { withBase } from '../../utils/withBase';
+
+const followupEmail = getAsset('email-followup', 'gallery')?.images[0];
+---
+
+<CaseStudyShell slug="customer-marketing">
+  <section class="section section--cream">
+    <div class="container">
+      <SectionHeading label="Email templates" accent="Anniversary and conference follow-up" />
+
+      <div class="emails-grid">
+        <!-- 1. 20-year anniversary HTML template preview -->
+        <figure class="email-card">
+          <div class="email-stage" role="region" aria-label="20-year anniversary HTML email layout preview">
+            <div class="html-email-mock">
+              <div class="html-email-mock__top">
+                <span class="html-email-mock__brand">Dynamed Equipments</span>
+                <span class="html-email-mock__badge">20 Years · 2006–2026</span>
+              </div>
+              <div class="html-email-mock__rule"></div>
+              <p class="html-email-mock__eyebrow">A Note of Gratitude</p>
+              <h3 class="html-email-mock__headline">Thank you for 20 wonderful years</h3>
+              <div class="html-email-mock__short-rule"></div>
+              <p class="html-email-mock__body">Dear Doctor,</p>
+              <p class="html-email-mock__body">
+                As we mark our <strong>20th anniversary</strong>, we wanted to pause and say thank you. Milestones like this belong not to us alone, but to the customers and clinicians who chose to travel this journey with us.
+              </p>
+              <p class="html-email-mock__body">
+                Your trust over the years has shaped who we are today. We are grateful to have supported your work, and proud to keep doing so for the years ahead.
+              </p>
+              <div class="html-email-mock__cta">EXPLORE WHAT'S NEXT</div>
+              <p class="html-email-mock__signoff">
+                <em>With heartfelt gratitude,</em><br />
+                <strong>The Marketing team at Dynamed Equipments</strong>
+              </p>
+            </div>
+          </div>
+          <figcaption class="email-caption">
+            <h3>20-year anniversary customer mailer</h3>
+            <p>Responsive table-based HTML template built for desktop and mobile email clients.</p>
+          </figcaption>
+        </figure>
+
+        <!-- 2. Evenly cropped post-conference follow-up mailer in identical stage frame -->
+        {followupEmail && (
+          <figure class="email-card" data-pswp-gallery>
+            <a
+              href={withBase(followupEmail.full.src)}
+              data-pswp-width={followupEmail.full.width}
+              data-pswp-height={followupEmail.full.height}
+              class="email-stage email-stage--link"
+            >
+              <img
+                src={withBase(followupEmail.thumb.src)}
+                width={followupEmail.thumb.width}
+                height={followupEmail.thumb.height}
+                alt="Post-conference follow-up email template sent to visiting delegates with recipient name hidden"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption class="email-caption">
+              <h3>Post-conference delegate follow-up mailer</h3>
+              <p>Automated HTML note sent after medical conferences, with the delegate name hidden.</p>
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  </section>
+</CaseStudyShell>
+
+<script>
+  import { initPhotoSwipeGalleries } from '../../scripts/viewer';
+  initPhotoSwipeGalleries();
+</script>
+
+<style>
+  .emails-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--card-gap);
+    align-items: start;
+  }
+
+  .email-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Identical frame width, height, and padding for both email previews */
+  .email-stage {
+    width: 100%;
+    height: 540px;
+    padding: var(--card-pad);
+    background-color: #E8EDF3;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .email-stage--link {
+    text-decoration: none;
+  }
+
+  .email-stage--link img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+    transition: transform 200ms ease;
+  }
+
+  .email-stage--link:hover img {
+    transform: scale(1.02);
+  }
+
+  .html-email-mock {
+    width: 100%;
+    height: 100%;
+    background-color: var(--white);
+    border-radius: 4px;
+    padding: 22px 24px;
+    text-align: center;
+    color: #3B4A59;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .html-email-mock__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 700;
+    color: #16304D;
+  }
+
+  .html-email-mock__badge {
+    background-color: #EEF4FA;
+    color: #1F74BD;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.875rem; /* 14px */
+  }
+
+  .html-email-mock__rule {
+    border-top: 2px solid #1F74BD;
+    margin-bottom: 16px;
+  }
+
+  .html-email-mock__eyebrow {
+    font-size: 0.875rem; /* 14px */
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5B6B7C;
+    margin-bottom: 6px;
+  }
+
+  .html-email-mock__headline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #1F74BD;
+    margin-bottom: 12px;
+  }
+
+  .html-email-mock__short-rule {
+    width: 40px;
+    border-top: 2px solid #D7DEE6;
+    margin: 0 auto 14px;
+  }
+
+  .html-email-mock__body {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.5;
+    color: #4A5A6A;
+    margin-bottom: 10px;
+  }
+
+  .html-email-mock__body strong {
+    color: #1F74BD;
+  }
+
+  .html-email-mock__cta {
+    align-self: center;
+    display: inline-block;
+    margin: 6px 0 14px;
+    padding: 9px 20px;
+    background-color: #1F74BD;
+    color: #FFFFFF;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+  }
+
+  .html-email-mock__signoff {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.45;
+    color: #16304D;
+    margin: 0;
+  }
+
+  .email-caption {
+    padding-top: 14px;
+  }
+
+  .email-caption h3 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+
+  .email-caption p {
+    font-size: 0.96875rem; /* 15.5px */
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .emails-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .email-stage {
+      height: auto;
+      min-height: 460px;
+    }
+  }
+</style>

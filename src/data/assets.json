@@ -1,0 +1,1652 @@
+[
+  {
+    "id": "isis-iom",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/isis-iom-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/isis-iom-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/isis-iom-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/isis-iom-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "c2-xplore",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/c2-xplore-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/c2-xplore-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/c2-xplore-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/c2-xplore-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "isis-xpress",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/isis-xpress-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/isis-xpress-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/isis-xpress-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/isis-xpress-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "stereotactic",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/stereotactic-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/stereotactic-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/stereotactic-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/stereotactic-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "lg-family",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/lg-family-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/lg-family-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/lg-family-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/lg-family-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "lg2-seeg",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/lg2-seeg-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/lg2-seeg-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/lg2-seeg-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/lg2-seeg-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3-cryo",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/c3-cryo-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/c3-cryo-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/c3-cryo-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/c3-cryo-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "hawksight",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/hawksight-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/hawksight-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/hawksight-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/hawksight-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm90",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/mm90-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/mm90-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/mm90-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/mm90-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm80",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/mm80-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/mm80-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/mm80-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/mm80-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm51",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/mm51-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/mm51-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/mm51-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/mm51-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm77",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/mm77-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/mm77-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/mm77-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/mm77-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "laserpro-980",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/laserpro-980-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/laserpro-980-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/laserpro-980-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/cards/laserpro-980-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "nexstim-nbs",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/nexstim-nbs-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/nexstim-nbs-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/nexstim-nbs-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/nexstim-nbs-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "sonicmed",
+    "kind": "card",
+    "images": [
+      {
+        "full": {
+          "src": "/work/cards/sonicmed-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/sonicmed-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/cards/sonicmed-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/cards/sonicmed-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "isis-iom",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/isis-iom-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/isis-iom-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/isis-iom-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/isis-iom-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/isis-iom-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/isis-iom-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/isis-iom-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/isis-iom-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "c2-xplore",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/c2-xplore-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c2-xplore-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/c2-xplore-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c2-xplore-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/c2-xplore-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c2-xplore-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/c2-xplore-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c2-xplore-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "stereotactic",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/stereotactic-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/stereotactic-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/stereotactic-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/stereotactic-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/stereotactic-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/stereotactic-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/stereotactic-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/stereotactic-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "lg-family",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/lg-family-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg-family-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/lg-family-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg-family-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/lg-family-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg-family-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/lg-family-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg-family-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "lg2-seeg",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/lg2-seeg-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg2-seeg-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/lg2-seeg-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg2-seeg-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/lg2-seeg-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg2-seeg-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/lg2-seeg-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/lg2-seeg-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3-cryo",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/c3-cryo-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c3-cryo-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/c3-cryo-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c3-cryo-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/c3-cryo-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c3-cryo-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/c3-cryo-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/c3-cryo-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "hawksight",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/hawksight-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/hawksight-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/hawksight-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/hawksight-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/hawksight-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/hawksight-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/hawksight-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/hawksight-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm90-mm80",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/mm90-mm80-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm90-mm80-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm90-mm80-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm90-mm80-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm90-mm80-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm90-mm80-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm90-mm80-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm90-mm80-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm51",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/mm51-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm51-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm51-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm51-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm51-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm51-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm51-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm51-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "mm77",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/mm77-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm77-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm77-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm77-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm77-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm77-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/mm77-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/mm77-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "navient",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/navient-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/navient-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/navient-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/navient-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/navient-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/navient-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/navient-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/navient-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "laserpro-980",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/laserpro-980-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/laserpro-980-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/laserpro-980-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/laserpro-980-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/laserpro-980-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/laserpro-980-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/laserpro-980-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/brochures/laserpro-980-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "nexstim-nbs",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/nexstim-nbs-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/nexstim-nbs-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/nexstim-nbs-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/nexstim-nbs-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/nexstim-nbs-p03.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/nexstim-nbs-p03-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/nexstim-nbs-p04.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/nexstim-nbs-p04-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "sonicmed",
+    "kind": "brochure",
+    "images": [
+      {
+        "full": {
+          "src": "/work/brochures/sonicmed-p01.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/sonicmed-p01-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/sonicmed-p02.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/sonicmed-p02-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/sonicmed-p03.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/sonicmed-p03-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      },
+      {
+        "full": {
+          "src": "/work/brochures/sonicmed-p04.webp",
+          "width": 1440,
+          "height": 2035
+        },
+        "thumb": {
+          "src": "/work/brochures/sonicmed-p04-thumb.webp",
+          "width": 540,
+          "height": 763
+        }
+      }
+    ]
+  },
+  {
+    "id": "master-brochure",
+    "kind": "corporate",
+    "images": [
+      {
+        "full": {
+          "src": "/work/corporate/master-brochure-p01.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/corporate/master-brochure-p01-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/corporate/master-brochure-p02.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/corporate/master-brochure-p02-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/corporate/master-brochure-p03.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/corporate/master-brochure-p03-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      },
+      {
+        "full": {
+          "src": "/work/corporate/master-brochure-p04.webp",
+          "width": 1440,
+          "height": 2037
+        },
+        "thumb": {
+          "src": "/work/corporate/master-brochure-p04-thumb.webp",
+          "width": 540,
+          "height": 764
+        }
+      }
+    ]
+  },
+  {
+    "id": "profile",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/profile.webp",
+          "width": 472,
+          "height": 472
+        },
+        "thumb": {
+          "src": "/work/gallery/profile-thumb.webp",
+          "width": 320,
+          "height": 320
+        }
+      }
+    ]
+  },
+  {
+    "id": "booth-nsicon",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/booth-nsicon.webp",
+          "width": 1200,
+          "height": 896
+        },
+        "thumb": {
+          "src": "/work/gallery/booth-nsicon-thumb.webp",
+          "width": 640,
+          "height": 478
+        }
+      }
+    ]
+  },
+  {
+    "id": "booth-apsicon",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/booth-apsicon.webp",
+          "width": 1400,
+          "height": 933
+        },
+        "thumb": {
+          "src": "/work/gallery/booth-apsicon-thumb.webp",
+          "width": 640,
+          "height": 427
+        }
+      }
+    ]
+  },
+  {
+    "id": "booth-isacon",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/booth-isacon.webp",
+          "width": 1321,
+          "height": 1254
+        },
+        "thumb": {
+          "src": "/work/gallery/booth-isacon-thumb.webp",
+          "width": 640,
+          "height": 608
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-c2-xplore",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/web-c2-xplore-p01.webp",
+          "width": 1360,
+          "height": 10384
+        },
+        "thumb": {
+          "src": "/work/gallery/web-c2-xplore-p01-thumb.webp",
+          "width": 560,
+          "height": 4276
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-hawksight",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/web-hawksight-p01.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-hawksight-p01-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-hawksight-p02.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-hawksight-p02-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-hawksight-p03.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-hawksight-p03-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-hawksight-p04.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-hawksight-p04-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-isis-iom",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/web-isis-iom-p01.webp",
+          "width": 1360,
+          "height": 12422
+        },
+        "thumb": {
+          "src": "/work/gallery/web-isis-iom-p01-thumb.webp",
+          "width": 560,
+          "height": 5115
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-mm90-mm80",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/web-mm90-mm80-p01.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-mm90-mm80-p01-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-mm90-mm80-p02.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-mm90-mm80-p02-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-mm90-mm80-p03.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-mm90-mm80-p03-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-mm90-mm80-p04.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-mm90-mm80-p04-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      },
+      {
+        "full": {
+          "src": "/work/gallery/web-mm90-mm80-p05.webp",
+          "width": 1360,
+          "height": 1760
+        },
+        "thumb": {
+          "src": "/work/gallery/web-mm90-mm80-p05-thumb.webp",
+          "width": 560,
+          "height": 725
+        }
+      }
+    ]
+  },
+  {
+    "id": "email-followup",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/email-followup-p01.webp",
+          "width": 1135,
+          "height": 1193
+        },
+        "thumb": {
+          "src": "/work/gallery/email-followup-p01-thumb.webp",
+          "width": 640,
+          "height": 673
+        }
+      }
+    ]
+  },
+  {
+    "id": "reel-isin",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/reel-isin.webp",
+          "width": 1280,
+          "height": 2276
+        },
+        "thumb": {
+          "src": "/work/gallery/reel-isin-thumb.webp",
+          "width": 560,
+          "height": 996
+        }
+      }
+    ]
+  },
+  {
+    "id": "reel-nsicon",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/reel-nsicon.webp",
+          "width": 1280,
+          "height": 2276
+        },
+        "thumb": {
+          "src": "/work/gallery/reel-nsicon-thumb.webp",
+          "width": 560,
+          "height": 996
+        }
+      }
+    ]
+  },
+  {
+    "id": "reel-nssa",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/reel-nssa.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        "thumb": {
+          "src": "/work/gallery/reel-nssa-thumb.webp",
+          "width": 560,
+          "height": 996
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool-dmi-1",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/tool-dmi-1.webp",
+          "width": 1600,
+          "height": 1108
+        },
+        "thumb": {
+          "src": "/work/gallery/tool-dmi-1-thumb.webp",
+          "width": 760,
+          "height": 526
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool-dmi-2",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/tool-dmi-2.webp",
+          "width": 1600,
+          "height": 1108
+        },
+        "thumb": {
+          "src": "/work/gallery/tool-dmi-2-thumb.webp",
+          "width": 760,
+          "height": 526
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool-dmi-3",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/tool-dmi-3.webp",
+          "width": 1600,
+          "height": 1108
+        },
+        "thumb": {
+          "src": "/work/gallery/tool-dmi-3-thumb.webp",
+          "width": 760,
+          "height": 526
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool-dmi-4",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/tool-dmi-4.webp",
+          "width": 1600,
+          "height": 1183
+        },
+        "thumb": {
+          "src": "/work/gallery/tool-dmi-4-thumb.webp",
+          "width": 760,
+          "height": 562
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool-dmi-5",
+    "kind": "gallery",
+    "images": [
+      {
+        "full": {
+          "src": "/work/gallery/tool-dmi-5.webp",
+          "width": 1600,
+          "height": 2296
+        },
+        "thumb": {
+          "src": "/work/gallery/tool-dmi-5-thumb.webp",
+          "width": 760,
+          "height": 1091
+        }
+      }
+    ]
+  }
+]

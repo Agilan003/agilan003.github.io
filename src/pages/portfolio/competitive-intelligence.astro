@@ -1,0 +1,348 @@
+---
+import CaseStudyShell from '../../components/CaseStudyShell.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+
+const methodSteps = [
+  {
+    num: '01',
+    title: 'Pick buyer specifications',
+    detail:
+      'Focus only on the parameters a surgeon, biomedical engineer or tender committee uses to decide.',
+  },
+  {
+    num: '02',
+    title: 'Pull primary sources',
+    detail:
+      'Collect verified figures from published technical data sheets and public regulatory filings.',
+  },
+  {
+    num: '03',
+    title: 'Compare like with like',
+    detail:
+      'Normalise units, operating modes and standard versus optional modules across every device.',
+  },
+  {
+    num: '04',
+    title: 'Write field talking points',
+    detail:
+      'Turn specification gaps into plain clinical or operational questions for demos and pre-bid meetings.',
+  },
+];
+
+const templateRows = [
+  {
+    criterion: 'Core clinical parameter',
+    ours: 'Verified value + source page',
+    altA: 'Same unit, same mode',
+    altB: 'Same unit, same mode',
+  },
+  {
+    criterion: 'Standard vs. optional scope',
+    ours: 'Included in base console',
+    altA: 'Included or paid add-on noted',
+    altB: 'Included or paid add-on noted',
+  },
+  {
+    criterion: 'Consumables and setup',
+    ours: 'OR workflow and hospital requirements',
+    altA: 'Single-use or reusable noted',
+    altB: 'Single-use or reusable noted',
+  },
+  {
+    criterion: 'Sales talking point',
+    ours: 'Plain clinical benefit to show live',
+    altA: 'Question to raise in the demo',
+    altB: 'Question to raise in the demo',
+  },
+];
+
+const tenderAreas = [
+  {
+    title: 'Tender specification support',
+    detail:
+      'Reviewed hospital and government tender specifications with the sales team so technical compliance sheets were prepared accurately from primary device files.',
+  },
+  {
+    title: 'Spine application mapping for VCSmed',
+    detail:
+      'Mapped VCSmed spine products to their surgical procedures so sales representatives and surgeons had a clear reference by clinical indication.',
+  },
+  {
+    title: 'Technical web content for VCSmed',
+    detail:
+      'Wrote structured technical product copy for the VCSmed website, turning engineering parameters into plain surgical language.',
+  },
+];
+---
+
+<CaseStudyShell slug="competitive-intelligence">
+  <!-- Four method steps in one row on desktop -->
+  <section class="section section--cream">
+    <div class="container">
+      <SectionHeading label="The method" accent="Four steps" />
+
+      <div class="steps-grid">
+        {methodSteps.map((step) => (
+          <article class="step-card">
+            <span class="step-card__num">Step {step.num}</span>
+            <h3 class="step-card__title">{step.title}</h3>
+            <p class="step-card__text">{step.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="template-block">
+        <SectionHeading label="Benchmark template" accent="How each deck is structured" />
+
+        <div class="table-wrap">
+          <table class="benchmark-table">
+            <caption>Structure only. The real decks are confidential.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Decision criterion</th>
+                <th scope="col" class="col-ours">Our device</th>
+                <th scope="col">Alternative A</th>
+                <th scope="col">Alternative B</th>
+              </tr>
+            </thead>
+            <tbody>
+              {templateRows.map((row) => (
+                <tr>
+                  <th scope="row" data-label="Criterion">{row.criterion}</th>
+                  <td class="col-ours" data-label="Our device">{row.ours}</td>
+                  <td data-label="Alternative A">{row.altA}</td>
+                  <td data-label="Alternative B">{row.altB}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Merged section from technical-sales -->
+  <section class="section section--white">
+    <div class="container">
+      <SectionHeading label="Tender and technical support" />
+
+      <div class="tender-grid">
+        {tenderAreas.map((area) => (
+          <article class="tender-card">
+            <h3>{area.title}</h3>
+            <p>{area.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</CaseStudyShell>
+
+<style>
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--card-gap);
+  }
+
+  .step-card {
+    background-color: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    padding: var(--card-pad);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-card__num {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .step-card__title {
+    font-size: 1.22rem;
+    margin-bottom: 10px;
+  }
+
+  .step-card__text {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .template-block {
+    margin-top: 64px;
+  }
+
+  .table-wrap {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+    background-color: var(--white);
+  }
+
+  .benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .benchmark-table caption {
+    caption-side: bottom;
+    text-align: left;
+    padding: 12px 18px;
+    font-size: 0.875rem; /* 14px */
+    color: var(--text);
+    background-color: var(--white);
+    border-top: 1px solid var(--rule);
+  }
+
+  .benchmark-table th,
+  .benchmark-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .benchmark-table thead th {
+    background-color: var(--green);
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-bottom: 0;
+  }
+
+  .benchmark-table tbody tr:last-child th,
+  .benchmark-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .benchmark-table tbody th {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--text);
+    width: 26%;
+  }
+
+  .benchmark-table tbody td {
+    color: #5A665E;
+    width: 24.66%;
+  }
+
+  .benchmark-table tbody td.col-ours {
+    background-color: rgba(250, 240, 223, 0.5);
+    color: var(--text);
+  }
+
+  .tender-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+  }
+
+  .tender-card {
+    background-color: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    padding: var(--card-pad);
+  }
+
+  .tender-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+
+  .tender-card p {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tender-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .table-wrap {
+      border: 0;
+      background: transparent;
+    }
+
+    .benchmark-table,
+    .benchmark-table tbody,
+    .benchmark-table tr,
+    .benchmark-table th,
+    .benchmark-table td,
+    .benchmark-table caption {
+      display: block;
+      width: 100%;
+    }
+
+    .benchmark-table thead {
+      display: none;
+    }
+
+    .benchmark-table tbody tr {
+      background-color: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-btn);
+      padding: var(--card-pad);
+    }
+
+    .benchmark-table tbody tr + tr {
+      margin-top: 16px;
+    }
+
+    .benchmark-table tbody th,
+    .benchmark-table tbody td {
+      padding: 0;
+      border: 0;
+      width: 100%;
+      background: transparent;
+    }
+
+    .benchmark-table tbody th {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--green);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .benchmark-table tbody td + td {
+      margin-top: 8px;
+    }
+
+    .benchmark-table tbody td.col-ours {
+      background: transparent;
+    }
+
+    .benchmark-table tbody td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .benchmark-table caption {
+      border: 0;
+      background: transparent;
+      padding: 12px 0 0;
+    }
+  }
+</style>

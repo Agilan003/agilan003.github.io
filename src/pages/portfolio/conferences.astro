@@ -1,0 +1,300 @@
+---
+import 'photoswipe/style.css';
+import CaseStudyShell from '../../components/CaseStudyShell.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getAsset } from '../../utils/assets';
+import { withBase } from '../../utils/withBase';
+
+const nsiconDesign = getAsset('booth-nsicon', 'gallery')?.images[0];
+const apsiconDesign = getAsset('booth-apsicon', 'gallery')?.images[0];
+const isaconDesign = getAsset('booth-isacon', 'gallery')?.images[0];
+
+const isinReel = getAsset('reel-isin', 'gallery')?.images[0];
+const nsiconReel = getAsset('reel-nsicon', 'gallery')?.images[0];
+const nssaReel = getAsset('reel-nssa', 'gallery')?.images[0];
+
+const playbookSteps = [
+  {
+    num: '01',
+    title: 'Approval and budget sign-off',
+    sentence:
+      'Review clinical specialty, delegate profile, stall size and cost to secure sign-off ahead of organiser deadlines.',
+  },
+  {
+    num: '02',
+    title: 'Internal teams and finance',
+    sentence:
+      'Coordinate vendor invoices with finance while aligning regional sales and application specialists on demo equipment.',
+  },
+  {
+    num: '03',
+    title: 'Stall design and branding',
+    sentence:
+      'Design wall graphics and equipment zones matched to the surgical specialty attending that conference.',
+  },
+  {
+    num: '04',
+    title: 'Organisers and fabricators',
+    sentence:
+      'Turn layouts into print artwork and fabrication briefs, confirm floor services, and check the finished stall build.',
+  },
+  {
+    num: '05',
+    title: 'LinkedIn before, during and after',
+    sentence:
+      'Publish stall announcements before the event, floor updates during the conference, and highlight reels afterward.',
+  },
+  {
+    num: '06',
+    title: 'Automated follow-up emails',
+    sentence:
+      'Send HTML follow-up emails to stall visitors right after the event so field executives can continue conversations.',
+  },
+];
+
+const stallDesigns = [
+  nsiconDesign && {
+    img: nsiconDesign,
+    title: 'NSICON 2026: 9 m by 3 m corner stall',
+    caption: 'Open-corner stall layout showcasing six international device lines.',
+    alt: '3D stall layout for the 9 m by 3 m corner stall at NSICON 2026',
+  },
+  apsiconDesign && {
+    img: apsiconDesign,
+    title: 'APSICON: Corner stall branding',
+    caption: 'Two-wall backdrop pairing Mitaka MM51 optics with inomed C2 Xplore.',
+    alt: 'Corner stall backdrop design for APSICON featuring Mitaka MM51 and inomed C2 Xplore',
+  },
+  isaconDesign && {
+    img: isaconDesign,
+    title: 'ISACON 2026: Three-wall stall branding',
+    caption: 'Three-panel anaesthesia and neuromonitoring shell-scheme design.',
+    alt: 'Three-wall shell-scheme stall design for ISACON 2026',
+  },
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const floorStills = [
+  nsiconReel && {
+    img: nsiconReel,
+    title: 'NSICON 2026: Live floor equipment zone',
+    caption: 'Built stall floor showing the Medex LaserPro 980 and Mitaka HawkSight setup.',
+    alt: 'Built stall floor at NSICON 2026 showing Medex LaserPro 980 and Mitaka HawkSight',
+    pos: 'center 58%',
+  },
+  isinReel && {
+    img: isinReel,
+    title: 'ISIN 2026: Conference reel still',
+    caption: 'Delegate demonstration at the inomed neurosurgery booth.',
+    alt: 'Still from the ISIN 2026 conference reel showing live discussion at the inomed booth',
+    pos: 'center 48%',
+  },
+  nssaReel && {
+    img: nssaReel,
+    title: 'NSSA Spine Conference: Live demo table',
+    caption: 'Active intraoperative nerve monitoring and stereotactic frame setup on the floor.',
+    alt: 'Still from the NSSA Spine Conference reel showing live ISIS Xpress demonstration',
+    pos: 'center 65%',
+  },
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+---
+
+<CaseStudyShell slug="conferences">
+  <!-- 6 visible numbered playbook cards (3x2) -->
+  <section class="section section--cream">
+    <div class="container">
+      <SectionHeading label="The conference playbook" accent="Six repeatable steps" />
+
+      <div class="playbook-grid">
+        {playbookSteps.map((step) => (
+          <article class="playbook-card">
+            <span class="playbook-card__num">Step {step.num}</span>
+            <h3 class="playbook-card__title">{step.title}</h3>
+            <p class="playbook-card__text">{step.sentence}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stall designs (4:3) and floor stills (4:5, object-fit: cover) -->
+  <section class="section section--white">
+    <div class="container">
+      {stallDesigns.length > 0 && (
+        <div class="gallery-section">
+          <SectionHeading label="Stall designs" accent="Custom corners and shell schemes" />
+          <div class="photo-grid" data-pswp-gallery>
+            {stallDesigns.map((item) => (
+              <figure class="photo-card">
+                <a
+                  href={withBase(item.img.full.src)}
+                  data-pswp-width={item.img.full.width}
+                  data-pswp-height={item.img.full.height}
+                  class="photo-card__link photo-card__link--4x3"
+                >
+                  <img
+                    src={withBase(item.img.thumb.src)}
+                    width={item.img.thumb.width}
+                    height={item.img.thumb.height}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="photo-card__caption">
+                  <h3>{item.title}</h3>
+                  <p>{item.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {floorStills.length > 0 && (
+        <div class="gallery-section gallery-section--spaced">
+          <SectionHeading label="On the floor" accent="Built stalls and conference reel stills" />
+          <div class="photo-grid" data-pswp-gallery>
+            {floorStills.map((item) => (
+              <figure class="photo-card">
+                <a
+                  href={withBase(item.img.full.src)}
+                  data-pswp-width={item.img.full.width}
+                  data-pswp-height={item.img.full.height}
+                  class="photo-card__link photo-card__link--4x5"
+                >
+                  <img
+                    src={withBase(item.img.thumb.src)}
+                    width={item.img.thumb.width}
+                    height={item.img.thumb.height}
+                    alt={item.alt}
+                    style={`object-position: ${item.pos}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="photo-card__caption">
+                  <h3>{item.title}</h3>
+                  <p>{item.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</CaseStudyShell>
+
+<script>
+  import { initPhotoSwipeGalleries } from '../../scripts/viewer';
+  initPhotoSwipeGalleries();
+</script>
+
+<style>
+  .playbook-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+  }
+
+  .playbook-card {
+    background-color: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    padding: var(--card-pad);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .playbook-card__num {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .playbook-card__title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+
+  .playbook-card__text {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .gallery-section--spaced {
+    margin-top: 64px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+    align-items: start;
+  }
+
+  .photo-card {
+    margin: 0;
+  }
+
+  .photo-card__link {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background-color: var(--cream);
+  }
+
+  .photo-card__link--4x3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-card__link--4x5 {
+    aspect-ratio: 4 / 5;
+  }
+
+  .photo-card__link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 200ms ease;
+  }
+
+  .photo-card__link:hover img {
+    transform: scale(1.03);
+  }
+
+  .photo-card__caption {
+    padding-top: 12px;
+  }
+
+  .photo-card__caption h3 {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+
+  .photo-card__caption p {
+    font-size: 0.96875rem; /* 15.5px */
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .playbook-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .playbook-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
